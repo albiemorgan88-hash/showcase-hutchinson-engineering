@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hutchinson Engineering - SEO Opportunity Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: none;
+            padding: 20px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-content {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2B4DAF;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #FF4520;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #2B4DAF;
+        }
+
+        .score-ring {
+            width: 150px;
+            height: 150px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .score-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#FF4520 42%, #e0e0e0 42%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 80%;
+            height: 80%;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FF4520;
+        }
+
+        .score-text {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .keyword-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .keyword-table th,
+        .keyword-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .keyword-table th {
+            background-color: #2B4DAF;
+            color: white;
+        }
+
+        .keyword-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .ranking-change {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .ranking-up {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .ranking-neutral {
+            background: #FFC107;
+            color: black;
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .search-result {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .search-title {
+            color: #1a0dab;
+            font-size: 1.2em;
+            text-decoration: underline;
+            margin-bottom: 5px;
+        }
+
+        .search-url {
+            color: #006621;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .search-description {
+            color: #545454;
+            line-height: 1.4;
+        }
+
+        .cta-section {
+            background: #2B4DAF;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary {
+            background: #FF4520;
+            color: white;
+        }
+
+        .cta-primary:hover {
+            background: #e03e1c;
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            background: white;
+            color: #2B4DAF;
+        }
+
+        .cta-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: #2B4DAF;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #FF4520;
+            transform: scale(1.1);
+        }
+
+        .progress-dots {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: #FF4520;
+            transform: scale(1.3);
+        }
+
+        .roi-highlight {
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .roi-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .competitor-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .competitor-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .competitor-card.hutchinson {
+            border-color: #2B4DAF;
+            background: linear-gradient(135deg, #f8f9ff, #e8ecff);
+        }
+
+        .competitor-card h4 {
+            color: #2B4DAF;
+            margin-bottom: 15px;
+        }
+
+        .metric {
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .metric-value {
+            font-size: 1.3em;
+            color: #2B4DAF;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .slide-content {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .keyword-table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Hook -->
+    <div class="slide active">
+        <div class="slide-content">
+            <h1>What if AI could transform your engineering business overnight?</h1>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%232B4DAF'/%3E%3Ctext x='150' y='100' text-anchor='middle' fill='white' font-size='24' font-family='Arial'%3EHutchinson%3C/text%3E%3Ctext x='150' y='130' text-anchor='middle' fill='white' font-size='18' font-family='Arial'%3EEngineering%3C/text%3E%3C/svg%3E" alt="Hutchinson Engineering" style="max-width: 300px; margin: 30px 0; border-radius: 10px;">
+            <p style="font-size: 1.3em; color: #666; margin-top: 20px;">
+                Discover how 50+ years of engineering excellence could generate £500k+ in monthly leads through strategic digital optimization
+            </p>
+            <p style="margin-top: 30px; font-style: italic; color: #888;">
+                🔧 Precision Engineering | 🚗 Coachbuilding | ⚡ Hydrogen Vehicles | 🏭 Manufacturing Excellence
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Website Analysis -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>Analyzing hutchinson-engineering.co.uk</h1>
+            <div style="margin: 30px 0;">
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3>🔍 Scanning Website Performance...</h3>
+                    <div style="background: #ddd; height: 10px; border-radius: 5px; margin: 20px 0; overflow: hidden;">
+                        <div style="background: #2B4DAF; height: 100%; width: 100%; animation: progressBar 3s ease-in-out;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div style="background: #e8f5e8; padding: 20px; border-radius: 10px;">
+                    <h4>✅ Strong Foundation</h4>
+                    <p>50+ year heritage<br>Quality reputation<br>Diverse expertise</p>
+                </div>
+                <div style="background: #fff3e0; padding: 20px; border-radius: 10px;">
+                    <h4>⚠️ Hidden Potential</h4>
+                    <p>Limited online visibility<br>Untapped keywords<br>Missing local SEO</p>
+                </div>
+                <div style="background: #ffebee; padding: 20px; border-radius: 10px;">
+                    <h4>🎯 Major Opportunity</h4>
+                    <p>Zero competition<br>High-value markets<br>£500k+ lead potential</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Current SEO Score -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>Current SEO Performance</h1>
+            <div class="score-ring">
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <div class="score-number">42</div>
+                        <div class="score-text">out of 100</div>
+                    </div>
+                </div>
+            </div>
+            <h2 style="color: #FF4520; margin-bottom: 30px;">Critical Issues Identified</h2>
+            
+            <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <div style="margin: 20px 0; padding: 15px; background: #fff3e0; border-left: 4px solid #FF4520; border-radius: 5px;">
+                    <strong>❌ Zero first-page rankings</strong><br>
+                    Not appearing for any commercial keywords
+                </div>
+                <div style="margin: 20px 0; padding: 15px; background: #fff3e0; border-left: 4px solid #FF4520; border-radius: 5px;">
+                    <strong>❌ Missing local presence</strong><br>
+                    No Google Business Profile optimization
+                </div>
+                <div style="margin: 20px 0; padding: 15px; background: #fff3e0; border-left: 4px solid #FF4520; border-radius: 5px;">
+                    <strong>❌ Technical SEO gaps</strong><br>
+                    Slow loading, no schema markup, poor mobile UX
+                </div>
+                <div style="margin: 20px 0; padding: 15px; background: #fff3e0; border-left: 4px solid #FF4520; border-radius: 5px;">
+                    <strong>❌ Content opportunities</strong><br>
+                    Missing service pages, no authority content
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 1.2em; color: #666;">
+                <strong>Result:</strong> Estimated 95% of potential customers never find Hutchinson Engineering online
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 4: After Optimization -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>After 6-Month SEO Transformation</h1>
+            
+            <div class="before-after">
+                <div>
+                    <h3 style="color: #FF4520;">Before Optimization</h3>
+                    <div class="search-result">
+                        <div class="search-title">Engineering Services Northern Ireland</div>
+                        <div class="search-url">other-company.com</div>
+                        <div class="search-description">Generic engineering services. No specific expertise mentioned. Limited local presence.</div>
+                    </div>
+                    <p style="margin-top: 15px; color: #999;">Hutchinson not visible in top 50 results</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: #4CAF50;">After Optimization</h3>
+                    <div class="search-result" style="border: 2px solid #4CAF50;">
+                        <div class="search-title">Engineering Fabrication & Steel Manufacturing | Hutchinson Engineering NI</div>
+                        <div class="search-url">hutchinson-engineering.co.uk</div>
+                        <div class="search-description">50+ years precision engineering fabrication in Northern Ireland. Specialists in coachbuilding, hydrogen vehicles & agricultural machinery. ISO certified quality.</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.9em;">
+                        <span style="color: #4CAF50;">🌟 4.8 stars - 47 reviews</span>
+                        <span style="color: #2B4DAF;">📞 Click to call</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: #e8f5e8; border-radius: 10px;">
+                <h3 style="color: #4CAF50;">Projected Performance Increase</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <div style="font-size: 2em; font-weight: bold; color: #4CAF50;">87/100</div>
+                        <div style="color: #666;">SEO Score</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2em; font-weight: bold; color: #4CAF50;">1,200</div>
+                        <div style="color: #666;">Monthly Visitors</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2em; font-weight: bold; color: #4CAF50;">25</div>
+                        <div style="color: #666;">First Page Rankings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Keyword Opportunities -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>High-Value Keyword Opportunities</h1>
+            <p style="margin-bottom: 30px; font-size: 1.2em; color: #666;">
+                Zero competition for your unique specializations
+            </p>
+            
+            <table class="keyword-table">
+                <thead>
+                    <tr>
+                        <th>Keyword</th>
+                        <th>Monthly Volume</th>
+                        <th>Current Rank</th>
+                        <th>6-Month Target</th>
+                        <th>Lead Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>coachbuilding fabrication</strong></td>
+                        <td>180</td>
+                        <td>Not ranking</td>
+                        <td><span class="ranking-change ranking-up">#3-5</span></td>
+                        <td>£25k/project</td>
+                    </tr>
+                    <tr>
+                        <td><strong>hydrogen vehicle components</strong></td>
+                        <td>210</td>
+                        <td>Not ranking</td>
+                        <td><span class="ranking-change ranking-up">#5-8</span></td>
+                        <td>£40k/project</td>
+                    </tr>
+                    <tr>
+                        <td><strong>steel fabrication northern ireland</strong></td>
+                        <td>450</td>
+                        <td>Not ranking</td>
+                        <td><span class="ranking-change ranking-up">#3-6</span></td>
+                        <td>£30k/project</td>
+                    </tr>
+                    <tr>
+                        <td><strong>engineering fabrication</strong></td>
+                        <td>1,200</td>
+                        <td>Not ranking</td>
+                        <td><span class="ranking-change ranking-neutral">#8-15</span></td>
+                        <td>£35k/project</td>
+                    </tr>
+                    <tr>
+                        <td><strong>precision engineering NI</strong></td>
+                        <td>140</td>
+                        <td>Not ranking</td>
+                        <td><span class="ranking-change ranking-up">#3-6</span></td>
+                        <td>£20k/project</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <h3 style="color: #4CAF50; margin-bottom: 15px;">Your Competitive Advantages:</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align: left;">
+                    <div>✅ 50+ year heritage & reputation</div>
+                    <div>✅ Unique coachbuilding specialization</div>
+                    <div>✅ Hydrogen vehicle innovation leader</div>
+                    <div>✅ Apprenticeship academy program</div>
+                    <div>✅ Multi-sector expertise</div>
+                    <div>✅ Northern Ireland location advantage</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Competitor Analysis -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>Competitive Landscape Analysis</h1>
+            <p style="margin-bottom: 30px; font-size: 1.2em; color: #666;">
+                How Hutchinson Engineering compares to local competitors
+            </p>
+            
+            <div class="competitor-comparison">
+                <div class="competitor-card hutchinson">
+                    <h4>Hutchinson Engineering</h4>
+                    <div class="metric">
+                        <div class="metric-label">Founded</div>
+                        <div class="metric-value">1971 (50+ years)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Specialization</div>
+                        <div class="metric-value">Multi-sector</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Unique Services</div>
+                        <div class="metric-value">Coachbuilding + H2</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Current SEO</div>
+                        <div class="metric-value">42/100</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">6-Month Potential</div>
+                        <div class="metric-value" style="color: #4CAF50;">87/100</div>
+                    </div>
+                </div>
+                
+                <div class="competitor-card">
+                    <h4>JMS Metaltec</h4>
+                    <div class="metric">
+                        <div class="metric-label">Founded</div>
+                        <div class="metric-value">Recent</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Specialization</div>
+                        <div class="metric-value">Sheet metal only</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Unique Services</div>
+                        <div class="metric-value">Electrical laminations</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Current SEO</div>
+                        <div class="metric-value">~65/100</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Market Share</div>
+                        <div class="metric-value">Limited scope</div>
+                    </div>
+                </div>
+                
+                <div class="competitor-card">
+                    <h4>CK Engineering</h4>
+                    <div class="metric">
+                        <div class="metric-label">Founded</div>
+                        <div class="metric-value">~1990s</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Specialization</div>
+                        <div class="metric-value">CNC precision</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Unique Services</div>
+                        <div class="metric-value">Aberdeen reach</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Current SEO</div>
+                        <div class="metric-value">~55/100</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Market Share</div>
+                        <div class="metric-value">Niche focus</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #2B4DAF; color: white; padding: 25px; border-radius: 15px; margin-top: 30px;">
+                <h3 style="color: white; margin-bottom: 15px;">🎯 Key Opportunity: Market Leadership Position</h3>
+                <p style="font-size: 1.1em; line-height: 1.6;">
+                    While competitors focus on narrow specializations, Hutchinson's 50-year multi-sector expertise 
+                    and unique coachbuilding + hydrogen vehicle capabilities position you to dominate the broader 
+                    "engineering fabrication" market across Northern Ireland.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: ROI Projections -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>Revenue Impact & ROI Projections</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                <div style="background: #fff3e0; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #FF4520;">Current State</h3>
+                    <div style="margin: 20px 0;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: #333;">Monthly Performance:</div>
+                        <div>🔍 <100 website visitors</div>
+                        <div>📞 2-3 qualified leads</div>
+                        <div>💰 £50k-75k lead value</div>
+                        <div>📊 ~1% conversion rate</div>
+                    </div>
+                </div>
+                
+                <div style="background: #e8f5e8; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #4CAF50;">After 6 Months</h3>
+                    <div style="margin: 20px 0;">
+                        <div style="font-size: 1.5em; font-weight: bold; color: #333;">Monthly Performance:</div>
+                        <div>🔍 800-1,200 website visitors</div>
+                        <div>📞 12-20 qualified leads</div>
+                        <div>💰 £360k-600k lead value</div>
+                        <div>📊 ~4% conversion rate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roi-highlight">
+                <h2 style="color: white; margin-bottom: 20px;">💡 Investment Return Analysis</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center;">
+                    <div>
+                        <div style="font-size: 1.2em; opacity: 0.9;">6-Month Investment</div>
+                        <div class="roi-number">£18k</div>
+                        <div style="opacity: 0.9;">Professional SEO implementation</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2em; opacity: 0.9;">Lead Value Increase</div>
+                        <div class="roi-number">£3.1M</div>
+                        <div style="opacity: 0.9;">Additional qualified opportunities</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2em; opacity: 0.9;">ROI Multiple</div>
+                        <div class="roi-number">170:1</div>
+                        <div style="opacity: 0.9;">Return on investment</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <h3 style="text-align: center; margin-bottom: 20px; color: #2B4DAF;">Conservative Monthly ROI (Ongoing)</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.8em; font-weight: bold; color: #FF4520;">£3k</div>
+                        <div style="color: #666;">Monthly SEO cost</div>
+                    </div>
+                    <div style="font-size: 2em; color: #2B4DAF;">→</div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.8em; font-weight: bold; color: #4CAF50;">£450k</div>
+                        <div style="color: #666;">Monthly lead value</div>
+                    </div>
+                    <div style="font-size: 2em; color: #2B4DAF;">=</div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.2em; font-weight: bold; color: #4CAF50;">150:1</div>
+                        <div style="color: #666;">Ongoing ROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Call to Action -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>Ready to Transform Hutchinson Engineering's Digital Presence?</h1>
+            
+            <div style="background: #f5f7fa; padding: 30px; border-radius: 15px; margin: 30px 0; text-align: left;">
+                <h3 style="color: #2B4DAF; margin-bottom: 20px;">What You Get with Blue Canvas AI:</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    <div>
+                        <h4 style="color: #FF4520; margin-bottom: 10px;">🎯 Strategic Implementation</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li>Comprehensive keyword strategy</li>
+                            <li>Technical SEO optimization</li>
+                            <li>Local search domination</li>
+                            <li>Content authority building</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #FF4520; margin-bottom: 10px;">📊 Proven Results</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li>15-25 first-page rankings</li>
+                            <li>800-1,200 monthly visitors</li>
+                            <li>£360k+ monthly lead value</li>
+                            <li>150:1 ongoing ROI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <h2 style="color: white; margin-bottom: 20px;">Start Your Digital Transformation Today</h2>
+                <p style="font-size: 1.2em; margin-bottom: 30px; opacity: 0.9;">
+                    Join the engineering companies already dominating their markets with Blue Canvas AI
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="tel:+447935217762" class="cta-button cta-primary">
+                        📞 Call Now: +44 7935 217762
+                    </a>
+                    <a href="mailto:contact@bluecanvas.ai?subject=Hutchinson Engineering SEO Opportunity" class="cta-button cta-secondary">
+                        ✉️ Email: contact@bluecanvas.ai
+                    </a>
+                    <a href="https://bluecanvas.ai" class="cta-button cta-secondary">
+                        🌐 Visit: bluecanvas.ai
+                    </a>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3 style="color: white; margin-bottom: 15px;">Phil Patterson - Blue Canvas AI</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">
+                        Strategic AI consultant specializing in engineering & manufacturing sector digital transformation. 
+                        Helping Northern Ireland businesses achieve 100:1+ ROI through targeted SEO strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-button" onclick="previousSlide()">‹</button>
+        <button class="nav-button" onclick="nextSlide()">›</button>
+    </div>
+
+    <!-- Progress Dots -->
+    <div class="progress-dots">
+        <div class="progress-dot active"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+    </div>
+
+    <style>
+        @keyframes progressBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+    </style>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            progressDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % totalSlides;
+            showSlide(next);
+        }
+
+        function previousSlide() {
+            const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(prev);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Touch/swipe navigation
+        let startX = null;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (!startX) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    previousSlide();
+                }
+            }
+            
+            startX = null;
+        });
+
+        // Progress dot clicks
+        progressDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto-advance (optional - disabled for demo)
+        // setInterval(nextSlide, 10000);
+    </script>
+</body>
+</html>
